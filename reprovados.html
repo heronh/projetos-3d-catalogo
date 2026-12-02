@@ -325,7 +325,7 @@
     </section>
   </header>
   <div class="controls">
-    <input id="q" type="search" placeholder="Buscar por número, nome, material ou impressora…" autocomplete="off">
+    <input id="q" type="search" placeholder="Buscar por número, nome, material, bico ou impressora…" autocomplete="off">
     
     <div class="count" id="count"></div>
   </div>
@@ -343,9 +343,9 @@
     </div>
     <div class="lb-bottom" id="lb-arq"></div>
   </div>
-  <footer>Gerado em 2026-12-01</footer>
+  <footer>Gerado em 2026-12-02</footer>
 <script>
-const CARDS = [{"numero": "261128_012", "situacao": "reprovado", "situacao_label": "reprovado", "nome": "Corinthians Enrico alto relevo bico 0,4", "categoria": "Futebol", "tags": [], "personalizado": false, "refazer": false, "dimensoes": {"largura": 47.0, "profundidade": 3.0, "altura": 62.4}, "quantidade": null, "caminho": "Reprovados/Corinthians Enrico alto relevo bico 0.4", "status": "falhou", "status_label": "falhou", "material": "PLA", "impressora": "bambu-lab-p2s", "cor": "", "motivo": "Baixa resolução dos textos e dos detalhes", "foto": "img/261128_012/01.jpg", "fotos": ["img/261128_012/01.jpg", "img/261128_012/02.jpg", "img/261128_012/03.png"], "desvio_min": null, "desvio_g": null, "desvio_min_pct": null, "desvio_g_pct": null, "tempo_real_min": null, "peso_real_g": 6, "peso_com_suporte_g": null, "peso_peca_g": null, "peso_por_cor": [{"cor": "Branco", "peso_g": 5}, {"cor": "Preto", "peso_g": 1}], "tem_impressao": true}, {"numero": "261128_013", "situacao": "reprovado", "situacao_label": "reprovado", "nome": "Corinthians Enrico topo plano bico 0,4", "categoria": "Futebol", "tags": [], "personalizado": false, "refazer": false, "dimensoes": {"largura": 47.0, "profundidade": 3.0, "altura": 62.4}, "quantidade": null, "caminho": "Reprovados/Corinthians Enrico topo plano bico 0.4", "status": "falhou", "status_label": "falhou", "material": "PLA", "impressora": "bambu-lab-p2s", "cor": "", "motivo": "Baixa resolução dos textos e dos detalhes", "foto": "img/261128_013/01.jpg", "fotos": ["img/261128_013/01.jpg", "img/261128_013/02.jpg", "img/261128_013/03.jpg", "img/261128_013/04.png"], "desvio_min": null, "desvio_g": null, "desvio_min_pct": null, "desvio_g_pct": null, "tempo_real_min": 31, "peso_real_g": 6, "peso_com_suporte_g": null, "peso_peca_g": null, "peso_por_cor": [{"cor": "Branco", "peso_g": 5}, {"cor": "Preto", "peso_g": 1}], "tem_impressao": true}];
+const CARDS = [{"numero": "261128_012", "situacao": "reprovado", "situacao_label": "reprovado", "nome": "Corinthians Enrico alto relevo bico 0,4", "categoria": "Futebol", "tags": [], "personalizado": false, "refazer": false, "dimensoes": {"largura": 47.0, "profundidade": 3.0, "altura": 62.4}, "quantidade": null, "caminho": "Reprovados/Corinthians Enrico alto relevo bico 0.4", "status": "falhou", "status_label": "falhou", "material": "PLA", "impressora": "bambu-lab-p2s", "bico": "0,4 mm", "cor": "", "motivo": "Baixa resolução dos textos e dos detalhes", "foto": "img/261128_012/01.jpg", "fotos": ["img/261128_012/01.jpg", "img/261128_012/02.jpg", "img/261128_012/03.png"], "desvio_min": null, "desvio_g": null, "desvio_min_pct": null, "desvio_g_pct": null, "tempo_real_min": null, "peso_real_g": 6, "peso_com_suporte_g": null, "peso_peca_g": null, "peso_por_cor": [{"cor": "Branco", "peso_g": 5}, {"cor": "Preto", "peso_g": 1}], "tem_impressao": true}, {"numero": "261128_013", "situacao": "reprovado", "situacao_label": "reprovado", "nome": "Corinthians Enrico topo plano bico 0,4", "categoria": "Futebol", "tags": [], "personalizado": false, "refazer": false, "dimensoes": {"largura": 47.0, "profundidade": 3.0, "altura": 62.4}, "quantidade": null, "caminho": "Reprovados/Corinthians Enrico topo plano bico 0.4", "status": "falhou", "status_label": "falhou", "material": "PLA", "impressora": "bambu-lab-p2s", "bico": "0,4 mm", "cor": "", "motivo": "Baixa resolução dos textos e dos detalhes", "foto": "img/261128_013/01.jpg", "fotos": ["img/261128_013/01.jpg", "img/261128_013/02.jpg", "img/261128_013/03.jpg", "img/261128_013/04.png"], "desvio_min": null, "desvio_g": null, "desvio_min_pct": null, "desvio_g_pct": null, "tempo_real_min": 31, "peso_real_g": 6, "peso_com_suporte_g": null, "peso_peca_g": null, "peso_por_cor": [{"cor": "Branco", "peso_g": 5}, {"cor": "Preto", "peso_g": 1}], "tem_impressao": true}];
 const IMPRESSORAS = [{"id": "bambu-lab-p2s", "nome": "Bambu Lab P2S", "marca": "Bambu Lab", "modelo": "P2S", "notas": ""}];
 
 function esc(s) {
@@ -417,7 +417,7 @@ function matchesFilter(card, filter) {
 
 function matchesQuery(card, q) {
   if (!q) return true;
-  const hay = [card.numero, card.nome, card.material, (card.tags || []).join(" "), card.impressora, card.categoria, card.caminho]
+  const hay = [card.numero, card.nome, card.material, (card.tags || []).join(" "), card.impressora, card.bico, card.categoria, card.caminho]
     .join(" ").toLowerCase();
   return hay.includes(q);
 }
@@ -443,6 +443,7 @@ function render() {
       <div class="stats">
         ${card.motivo ? `<div class="motivo">Motivo: ${esc(card.motivo)}</div>` : ""}
         <div>Material: ${esc(card.material || "—")}</div>
+        <div>Bico: ${esc(card.bico || "—")}</div>
         ${linha("Tempo de impressão", card.tempo_real_min, tempoComQtd(card))}
         ${linha("Peso total", card.peso_real_g, fmtG(card.peso_real_g))}
         ${linha("Peso com suporte", card.peso_com_suporte_g, fmtG(card.peso_com_suporte_g))}
@@ -450,7 +451,7 @@ function render() {
         ${linha("Desvio de tempo", card.desvio_min, fmtDesvio(card.desvio_min, card.desvio_min_pct, "min"))}
         ${linha("Desvio de peso", card.desvio_g, fmtDesvio(card.desvio_g, card.desvio_g_pct, "g"))}
         ${porCor(card.peso_por_cor)}
-      </div>` : `<div class="stats"><div>Ainda não impresso</div></div>`;
+      </div>` : `<div class="stats"><div>Ainda não impresso</div><div>Bico: ${esc(card.bico || "—")}</div></div>`;
     return `
       <article class="card">
         ${thumb}
