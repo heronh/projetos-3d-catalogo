@@ -194,6 +194,13 @@
     gap: 0.5rem;
     padding: 0 0.5rem;
   }
+  .lb-stage img[hidden], .lb-stage video[hidden] { display: none; }
+  .lb-stage video { max-width: 100%; max-height: 100%; width: 100%; height: 100%; min-height: 0; background: #000; }
+  .versoes, .origem { font-size: 0.8rem; margin-top: 0.35rem; color: #6b6156; }
+  .versoes span { display: inline-block; border: 1px solid #d8cfc2; border-radius: 999px; padding: 0 0.5rem; margin: 0.15rem 0.2rem 0 0; }
+  .origem a { color: inherit; }
+  .thumb .video { font-size: 0.9rem; }
+  .lb-tipo { display: inline-block; margin-left: 0.5rem; padding: 0 0.5rem; border-radius: 999px; border: 1px solid currentColor; font-size: 0.75rem; }
   .lb-stage img {
     max-width: 100%;
     max-height: 100%;
@@ -339,13 +346,14 @@
     <div class="lb-stage">
       <button type="button" id="lb-ant" aria-label="Foto anterior">‹</button>
       <img id="lb-img" alt="">
+      <video id="lb-vid" controls playsinline preload="metadata" hidden></video>
       <button type="button" id="lb-prox" aria-label="Próxima foto">›</button>
     </div>
     <div class="lb-bottom" id="lb-arq"></div>
   </div>
-  <footer>Gerado em 2026-12-02</footer>
+  <footer>Gerado em 2026-12-03</footer>
 <script>
-const CARDS = [{"numero": "261128_012", "situacao": "reprovado", "situacao_label": "reprovado", "nome": "Corinthians Enrico alto relevo bico 0,4", "categoria": "Futebol", "tags": [], "personalizado": false, "refazer": false, "dimensoes": {"largura": 47.0, "profundidade": 3.0, "altura": 62.4}, "quantidade": null, "caminho": "Reprovados/Corinthians Enrico alto relevo bico 0.4", "status": "falhou", "status_label": "falhou", "material": "PLA", "impressora": "bambu-lab-p2s", "bico": "0,4 mm", "cor": "", "motivo": "Baixa resolução dos textos e dos detalhes", "foto": "img/261128_012/01.jpg", "fotos": ["img/261128_012/01.jpg", "img/261128_012/02.jpg", "img/261128_012/03.png"], "desvio_min": null, "desvio_g": null, "desvio_min_pct": null, "desvio_g_pct": null, "tempo_real_min": null, "peso_real_g": 6, "peso_com_suporte_g": null, "peso_peca_g": null, "peso_por_cor": [{"cor": "Branco", "peso_g": 5}, {"cor": "Preto", "peso_g": 1}], "tem_impressao": true}, {"numero": "261128_013", "situacao": "reprovado", "situacao_label": "reprovado", "nome": "Corinthians Enrico topo plano bico 0,4", "categoria": "Futebol", "tags": [], "personalizado": false, "refazer": false, "dimensoes": {"largura": 47.0, "profundidade": 3.0, "altura": 62.4}, "quantidade": null, "caminho": "Reprovados/Corinthians Enrico topo plano bico 0.4", "status": "falhou", "status_label": "falhou", "material": "PLA", "impressora": "bambu-lab-p2s", "bico": "0,4 mm", "cor": "", "motivo": "Baixa resolução dos textos e dos detalhes", "foto": "img/261128_013/01.jpg", "fotos": ["img/261128_013/01.jpg", "img/261128_013/02.jpg", "img/261128_013/03.jpg", "img/261128_013/04.png"], "desvio_min": null, "desvio_g": null, "desvio_min_pct": null, "desvio_g_pct": null, "tempo_real_min": 31, "peso_real_g": 6, "peso_com_suporte_g": null, "peso_peca_g": null, "peso_por_cor": [{"cor": "Branco", "peso_g": 5}, {"cor": "Preto", "peso_g": 1}], "tem_impressao": true}];
+const CARDS = [{"numero": "261128_012", "situacao": "reprovado", "situacao_label": "reprovado", "nome": "Corinthians Enrico alto relevo bico 0,4", "categoria": "Futebol", "tags": [], "personalizado": false, "refazer": false, "dimensoes": {"largura": 47.0, "profundidade": 3.0, "altura": 62.4}, "quantidade": null, "caminho": "Reprovados/Corinthians Enrico alto relevo bico 0.4", "status": "falhou", "status_label": "falhou", "material": "PLA", "impressora": "bambu-lab-p2s", "bico": "0,4 mm", "cor": "", "motivo": "Baixa resolução dos textos e dos detalhes", "foto": "img/261128_012/01.jpg", "fotos": ["img/261128_012/01.jpg", "img/261128_012/02.jpg", "img/261128_012/03.png"], "reais": ["img/261128_012/01.jpg", "img/261128_012/02.jpg"], "sem_foto_real": false, "versoes": [], "origem": "", "desvio_min": null, "desvio_g": null, "desvio_min_pct": null, "desvio_g_pct": null, "tempo_real_min": null, "peso_real_g": 6, "peso_com_suporte_g": null, "peso_peca_g": null, "peso_por_cor": [{"cor": "Branco", "peso_g": 5}, {"cor": "Preto", "peso_g": 1}], "tem_impressao": true}, {"numero": "261128_013", "situacao": "reprovado", "situacao_label": "reprovado", "nome": "Corinthians Enrico topo plano bico 0,4", "categoria": "Futebol", "tags": [], "personalizado": false, "refazer": false, "dimensoes": {"largura": 47.0, "profundidade": 3.0, "altura": 62.4}, "quantidade": null, "caminho": "Reprovados/Corinthians Enrico topo plano bico 0.4", "status": "falhou", "status_label": "falhou", "material": "PLA", "impressora": "bambu-lab-p2s", "bico": "0,4 mm", "cor": "", "motivo": "Baixa resolução dos textos e dos detalhes", "foto": "img/261128_013/01.jpg", "fotos": ["img/261128_013/01.jpg", "img/261128_013/02.jpg", "img/261128_013/03.jpg", "img/261128_013/04.png"], "reais": ["img/261128_013/01.jpg", "img/261128_013/02.jpg"], "sem_foto_real": false, "versoes": [], "origem": "", "desvio_min": null, "desvio_g": null, "desvio_min_pct": null, "desvio_g_pct": null, "tempo_real_min": 31, "peso_real_g": 6, "peso_com_suporte_g": null, "peso_peca_g": null, "peso_por_cor": [{"cor": "Branco", "peso_g": 5}, {"cor": "Preto", "peso_g": 1}], "tem_impressao": true}];
 const IMPRESSORAS = [{"id": "bambu-lab-p2s", "nome": "Bambu Lab P2S", "marca": "Bambu Lab", "modelo": "P2S", "notas": ""}];
 
 function esc(s) {
@@ -417,7 +425,7 @@ function matchesFilter(card, filter) {
 
 function matchesQuery(card, q) {
   if (!q) return true;
-  const hay = [card.numero, card.nome, card.material, (card.tags || []).join(" "), card.impressora, card.bico, card.categoria, card.caminho]
+  const hay = [card.numero, card.nome, card.material, (card.tags || []).join(" "), card.impressora, card.bico, card.categoria, card.caminho, card.origem, (card.versoes || []).map(v => v.nome + " " + v.descricao).join(" ")]
     .join(" ").toLowerCase();
   return hay.includes(q);
 }
@@ -438,7 +446,18 @@ function render() {
            <img src="${esc(card.foto)}" alt="${esc(card.nome)}" loading="lazy">
            ${n > 1 ? `<span class="qtd">1/${n}</span>` : ""}
          </button>`
-      : `<div class="thumb"><span>sem foto</span></div>`;
+      : n
+      ? `<button type="button" class="thumb" data-card="${CARDS.indexOf(card)}" aria-label="Ver vídeo de ${esc(card.nome)}"><span class="video">▶ vídeo</span></button>`
+      : `<div class="thumb"><span>${card.sem_foto_real ? "sem foto real ainda" : "sem foto"}</span></div>`;
+    const versoes = (card.versoes || []).length
+      ? `<div class="versoes">Versões: ${card.versoes.map(v => `<span title="${esc([v.descricao, v.situacao].filter(Boolean).join(" · "))}">${esc(v.nome)}</span>`).join("")}</div>`
+      : "";
+    const pai = card.origem ? CARDS.find(c => c.numero === card.origem) : null;
+    const filhos = card.numero ? CARDS.filter(c => c.origem === card.numero) : [];
+    const ligacoes = [
+      card.origem ? `Derivado de <a href="#" data-busca="${esc(card.origem)}">${esc(card.origem)}${pai ? " " + esc(pai.nome) : ""}</a>` : "",
+      filhos.length ? `Deu origem a ${filhos.map(f => `<a href="#" data-busca="${esc(f.numero)}">${esc(f.numero)} ${esc(f.nome)}</a>`).join(", ")}` : "",
+    ].filter(Boolean).map(t => `<div class="origem">${t}</div>`).join("");
     const stats = card.tem_impressao ? `
       <div class="stats">
         ${card.motivo ? `<div class="motivo">Motivo: ${esc(card.motivo)}</div>` : ""}
@@ -466,6 +485,8 @@ function render() {
           <div class="numero">${esc(card.numero || "sem número")}</div>
           <h2>${esc(card.nome)}</h2>
           <div class="meta">${esc(card.categoria || "sem categoria")} · ${esc(card.caminho)}</div>
+          ${versoes}
+          ${ligacoes}
           ${stats}
         </div>
       </article>`;
@@ -474,19 +495,32 @@ function render() {
 
 // Galeria: clique na foto abre grande; setas (ou teclado) passam as fotos
 const lb = document.getElementById("lb");
-let lbFotos = [], lbPos = 0, lbVolta = null;
+let lbFotos = [], lbPos = 0, lbVolta = null, lbReais = new Set();
+const lbImg = document.getElementById("lb-img");
+const lbVid = document.getElementById("lb-vid");
 
 function lbMostra() {
   const src = lbFotos[lbPos];
-  document.getElementById("lb-img").src = src;
+  const video = /\.(mp4|webm|m4v)$/i.test(src);
+  lbVid.pause();
+  lbImg.hidden = video;
+  lbVid.hidden = !video;
+  if (video) { lbVid.src = src; lbImg.removeAttribute("src"); }
+  else { lbImg.src = src; lbVid.removeAttribute("src"); }
   document.getElementById("lb-cont").textContent = lbFotos.length > 1 ? `${lbPos + 1}/${lbFotos.length}` : "";
-  document.getElementById("lb-arq").textContent = decodeURIComponent(src.split("/").pop());
+  const arq = document.getElementById("lb-arq");
+  arq.textContent = decodeURIComponent(src.split("/").pop());
+  const tipo = document.createElement("span");
+  tipo.className = "lb-tipo";
+  tipo.textContent = lbReais.has(src) ? (video ? "vídeo real" : "foto real") : "prévia / conceito";
+  arq.appendChild(tipo);
   document.getElementById("lb-ant").hidden = lbFotos.length < 2;
   document.getElementById("lb-prox").hidden = lbFotos.length < 2;
 }
 
 function lbAbre(card, origem) {
   lbFotos = card.fotos || [];
+  lbReais = new Set(card.reais || []);
   if (!lbFotos.length) return;
   lbPos = 0;
   lbVolta = origem || null;
@@ -501,7 +535,9 @@ function lbAbre(card, origem) {
 function lbFecha() {
   lb.hidden = true;
   document.body.style.overflow = "";
-  document.getElementById("lb-img").removeAttribute("src");
+  lbVid.pause();
+  lbImg.removeAttribute("src");
+  lbVid.removeAttribute("src");
   if (lbVolta && lbVolta.isConnected) lbVolta.focus();
 }
 
@@ -512,6 +548,14 @@ function lbPassa(d) {
 }
 
 document.getElementById("grid").addEventListener("click", (e) => {
+  const link = e.target.closest("a[data-busca]");
+  if (link) {
+    e.preventDefault();
+    document.getElementById("q").value = link.dataset.busca;
+    document.querySelectorAll(".filters button").forEach(b => b.classList.toggle("active", b.dataset.filter === "todos"));
+    render();
+    return;
+  }
   const btn = e.target.closest("button.thumb");
   if (btn) lbAbre(CARDS[Number(btn.dataset.card)], btn);
 });
